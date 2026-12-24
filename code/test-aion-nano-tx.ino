@@ -1,158 +1,214 @@
 #include <Arduino.h>
+#include <U8g2lib.h>
 
-// ============================================================
-// CRSF CONFIGURATION
-// ============================================================
+// =====================================================
+// REMOTE CONTROLLER - TRANSMITTER
+// Arduino UNO Q #1
+// =====================================================
 
-#define CRSF_BAUDRATE         420000
-#define CRSF_FRAME_PERIOD_US  3000  // 333 Hz
+// ---------------- OLED ----------------
 
-#define CRSF_ADDR_MODULE       0xEE
-#define CRSF_ADDR_HANDSET      0xEA
-#define CRSF_ADDR_FLIGHT_CTRL  0xC8
+U8G2_SH1107_SEEED_128X128_F_SW_I2C display(
+  U8G2_R0, 12, 11, U8X8_PIN_NONE
+);
 
-#define CRSF_FRAMETYPE_BATTERY      0x08
-#define CRSF_FRAMETYPE_LINK         0x14
-#define CRSF_FRAMETYPE_RC_CHAN      0x16
-#define CRSF_FRAMETYPE_DEVICE_PING  0x28
-#define CRSF_FRAMETYPE_DEVICE_INFO  0x29
+// ---------------- UART ----------------
 
-#define CRSF_CH_MIN 172
-#define CRSF_CH_MID 992
-#define CRSF_CH_MAX 1811
+#define CRSF_BAUD 420000
 
-#define PING_INTERVAL_MS 1000
+// ---------------- ANALOG INPUTS ----------------
 
-// ============================================================
-// GLOBAL VARIABLES
-// ============================================================
+#define ADC_MAX 16383
 
-uint16_t rcChannels[16];
+const uint8_t analogPins[6] = {
+  A0, A1, A3, A2, A4, A5
+};
 
-uint32_t lastTxMicros = 0;
-uint32_t lastPingMs = 0;
+const char* analogNames[6] = {
+  "Left X",
+  "Left Y",
+  "Right X",
+  "Right Y",
+  "Pot 1",
+  "Pot 2"
+};
 
-struct TelemetryData {
-  uint8_t uplinkRssi1 = 0;
-  uint8_t uplinkLQ = 0;
-  int8_t uplinkSnr = 0;
-  uint8_t rfMode = 0;
+const bool invertAnalog[6] = {
+  false,
+  true,
+  true,
+  false,
+  true,
+  true
+};
 
-  float voltage = 0.0f;
-  float current = 0.0f;
+// ---------------- BUTTONS ----------------
 
-  uint8_t batRemaining = 0;
+const uint8_t buttonPins[5] = {
+  2, 3, 4, 5, 6
+};
 
-  uint32_t rxPackets = 0;
+const char* buttonNames[5] = {
+  "Takeoff",
+  "Return",
+  "Alarm",
+  "Record",
+  "Photo"
+};
 
-  char txName[24] = "Unknown";
-} telemetry;
+// ---------------- CRSF ----------------
 
-uint8_t rxBuf[64];
-uint8_t rxPos = 0;
+#define CRSF_ADDRESS_TX_MODULE 0xEE
+#define CRSF_ADDRESS_HANDSET  0xEA
 
-// ============================================================
+#define CRSF_TYPE_RC_CHANNELS 0x16
+#define CRSF_TYPE_DEVICE_PING 0x28
+
+#define CRSF_CHANNEL_COUNT 16
+
+#define CRSF_MIN 172
+#define CRSF_MID 992
+#define CRSF_MAX 1811
+
+uint16_t channels[CRSF_CHANNEL_COUNT];
+
+// ---------------- TIMING ----------------
+
+const uint32_t CHANNEL_INTERVAL_US = 3000;
+const uint32_t PING_INTERVAL_MS = 1000;
+
+uint32_t lastChannelTime = 0;
+uint32_t lastPingTime = 0;
+uint32_t lastDisplayTime = 0;
+uint32_t lastDebugTime = 0;
+
+// ---------------- CONTROL STATUS ----------------
+
+bool buttonPressed[5];
+
+// =====================================================
 // CRC8 DVB-S2
-// ============================================================
+// =====================================================
 
-uint8_t crsfCrc8(const uint8_t *data, uint8_t len) {
-
+uint8_t crsfCrc8(const uint8_t* data, uint8_t length) {
   uint8_t crc = 0;
 
-  for (uint8_t i = 0; i < len; i++) {
-
+  for (uint8_t i = 0; i < length; i++) {
     crc ^= data[i];
 
-    for (uint8_t b = 0; b < 8; b++) {
-
-      crc = (crc & 0x80)
-        ? ((crc << 1) ^ 0xD5)
-        : (crc << 1);
+    for (uint8_t bit = 0; bit < 8; bit++) {
+      if (crc & 0x80) {
+        crc = (crc << 1) ^ 0xD5;
+      } else {
+        crc <<= 1;
+      }
     }
   }
 
   return crc;
 }
 
-// ============================================================
-// HALF-DUPLEX UART CONTROL
-// ============================================================
+// =====================================================
+// HALF-DUPLEX UART TRANSMISSION
+// =====================================================
 
-// Release D1 and enable reception on D0.
-void enterReceiveMode() {
-
+void sendCrsfFrame(const uint8_t* frame, uint8_t length) {
   Serial1.end();
 
   pinMode(1, INPUT);
 
-  Serial1.begin(CRSF_BAUDRATE, SERIAL_8N1);
-
-  // Release D1 after UART initialization.
-  pinMode(1, INPUT);
-}
-
-// Transmit one CRSF frame, then release the shared line.
-void sendCrsfFrame(const uint8_t *frame, uint8_t length) {
-
-  // Stop reception before changing direction.
-  Serial1.end();
-
-  // Keep the shared line released before enabling TX.
-  pinMode(1, INPUT);
-
-  // Enable UART transmission.
-  Serial1.begin(CRSF_BAUDRATE, SERIAL_8N1);
+  Serial1.begin(CRSF_BAUD, SERIAL_8N1);
 
   Serial1.write(frame, length);
-
-  // Wait until the last byte has physically been transmitted.
   Serial1.flush();
 
-  // Disable UART TX and release D1.
   Serial1.end();
-
   pinMode(1, INPUT);
 
-  // Restart UART reception.
-  Serial1.begin(CRSF_BAUDRATE, SERIAL_8N1);
-
-  // Keep D1 high impedance.
-  pinMode(1, INPUT);
+  Serial1.begin(CRSF_BAUD, SERIAL_8N1);
 }
 
-// ============================================================
-// RC CHANNEL FRAME
-// ============================================================
+// =====================================================
+// SEND DEVICE PING
+// =====================================================
 
-void sendCrsfChannels(const uint16_t ch[16]) {
+void sendDevicePing() {
+  uint8_t ping[6] = {
+    CRSF_ADDRESS_TX_MODULE,
+    0x04,
+    CRSF_TYPE_DEVICE_PING,
+    CRSF_ADDRESS_TX_MODULE,
+    CRSF_ADDRESS_HANDSET,
+    0
+  };
 
+  ping[5] = crsfCrc8(&ping[2], 3);
+
+  sendCrsfFrame(ping, sizeof(ping));
+}
+
+// =====================================================
+// READ ANALOG INPUTS
+// =====================================================
+
+uint16_t readAnalogChannel(uint8_t index) {
+  uint16_t raw = analogRead(analogPins[index]);
+
+  if (invertAnalog[index]) {
+    raw = ADC_MAX - raw;
+  }
+
+  return map(raw, 0, ADC_MAX, CRSF_MIN, CRSF_MAX);
+}
+
+// =====================================================
+// READ ALL CONTROLS
+// =====================================================
+
+void readControls() {
+  for (int i = 0; i < 6; i++) {
+    channels[i] = readAnalogChannel(i);
+  }
+
+  for (int i = 0; i < 5; i++) {
+    buttonPressed[i] = (digitalRead(buttonPins[i]) == LOW);
+
+    channels[i + 6] =
+      buttonPressed[i] ? CRSF_MAX : CRSF_MIN;
+  }
+
+  for (int i = 11; i < CRSF_CHANNEL_COUNT; i++) {
+    channels[i] = CRSF_MID;
+  }
+}
+
+// =====================================================
+// PACK AND SEND RC CHANNELS
+// =====================================================
+
+void sendChannels() {
   uint8_t frame[26];
 
-  frame[0] = CRSF_ADDR_MODULE;
+  frame[0] = CRSF_ADDRESS_TX_MODULE;
   frame[1] = 24;
-  frame[2] = CRSF_FRAMETYPE_RC_CHAN;
+  frame[2] = CRSF_TYPE_RC_CHANNELS;
 
-  uint32_t bitBuffer = 0;
-  uint8_t bitsInBuffer = 0;
-  uint8_t byteIdx = 3;
+  memset(&frame[3], 0, 22);
 
-  for (uint8_t i = 0; i < 16; i++) {
+  for (int i = 0; i < CRSF_CHANNEL_COUNT; i++) {
+    uint16_t value = constrain(
+      channels[i], CRSF_MIN, CRSF_MAX
+    );
 
-    uint32_t val = constrain(
-      ch[i],
-      CRSF_CH_MIN,
-      CRSF_CH_MAX
-    ) & 0x07FF;
+    uint16_t bitIndex = i * 11;
 
-    bitBuffer |= (val << bitsInBuffer);
-    bitsInBuffer += 11;
+    for (int bit = 0; bit < 11; bit++) {
+      if (value & (1 << bit)) {
+        uint16_t absoluteBit = bitIndex + bit;
 
-    while (bitsInBuffer >= 8) {
-
-      frame[byteIdx++] = bitBuffer & 0xFF;
-
-      bitBuffer >>= 8;
-      bitsInBuffer -= 8;
+        frame[3 + absoluteBit / 8] |=
+          (1 << (absoluteBit % 8));
+      }
     }
   }
 
@@ -161,249 +217,168 @@ void sendCrsfChannels(const uint16_t ch[16]) {
   sendCrsfFrame(frame, sizeof(frame));
 }
 
-// ============================================================
-// DEVICE PING
-// ============================================================
+// =====================================================
+// OLED DISPLAY
+// =====================================================
+void updateDisplay() {
+  display.clearBuffer();
 
-void sendDevicePing() {
+  // Compact font: approximately 5 pixels wide, 7 pixels high.
+  display.setFont(u8g2_font_5x7_tf);
 
-  uint8_t ping[6] = {
-    CRSF_ADDR_MODULE,
-    0x04,
-    CRSF_FRAMETYPE_DEVICE_PING,
-    CRSF_ADDR_MODULE,
-    CRSF_ADDR_HANDSET,
-    0x00
-  };
+  // Header
+  display.drawStr(0, 8, "DRONE CONTROLLER");
+  display.drawHLine(0, 11, 128);
 
-  ping[5] = crsfCrc8(&ping[2], 3);
+  // ANALOG CONTROLS
+  display.drawStr(0, 20, "ANALOG CONTROLS");
 
-  sendCrsfFrame(ping, sizeof(ping));
+  for (int i = 0; i < 6; i++) {
+    int y = 29 + i * 9;
+
+    char line[24];
+
+    snprintf(
+      line,
+      sizeof(line),
+      "%-7s %4u",
+      analogNames[i],
+      channels[i]
+    );
+
+    display.drawStr(0, y, line);
+  }
+
+  // Separator
+  display.drawHLine(0, 87, 128);
+
+  // BUTTON STATUS
+  display.drawStr(0, 96, "BUTTON STATUS");
+
+  // Left column: buttons 1-3
+  for (int i = 0; i < 3; i++) {
+    int y = 106 + i * 9;
+
+    char line[24];
+
+    snprintf(
+      line,
+      sizeof(line),
+      "%s:%s",
+      buttonNames[i],
+      buttonPressed[i] ? "ON" : "OFF"
+    );
+
+    display.drawStr(0, y, line);
+  }
+
+  // Right column: buttons 4-5
+  for (int i = 3; i < 5; i++) {
+    int y = 106 + (i - 3) * 9;
+
+    char line[24];
+
+    snprintf(
+      line,
+      sizeof(line),
+      "%s:%s",
+      buttonNames[i],
+      buttonPressed[i] ? " ON" : " OFF"
+    );
+
+    display.drawStr(65, y, line);
+  }
+
+  display.sendBuffer();
 }
 
-// ============================================================
-// INCOMING CRSF FRAME HANDLER
-// ============================================================
+// =====================================================
+// DEBUG OUTPUT
+// =====================================================
 
-void handleCrsfFrame(
-  const uint8_t *frame,
-  uint8_t totalLen
-) {
+void printDebug() {
+  Serial.print("Channels: ");
 
-  uint8_t addr = frame[0];
-  uint8_t type = frame[2];
+  for (int i = 0; i < 11; i++) {
+    Serial.print(channels[i]);
 
-  const uint8_t *payload = &frame[3];
-
-  // Ignore our own transmitted frames.
-  if (addr == CRSF_ADDR_MODULE) {
-    return;
-  }
-
-  telemetry.rxPackets++;
-
-  if (type == CRSF_FRAMETYPE_LINK && totalLen >= 14) {
-
-    telemetry.uplinkRssi1 = payload[0];
-    telemetry.uplinkLQ = payload[2];
-    telemetry.uplinkSnr = (int8_t)payload[3];
-    telemetry.rfMode = payload[5];
-  }
-
-  else if (
-    type == CRSF_FRAMETYPE_BATTERY &&
-    totalLen >= 12
-  ) {
-
-    uint16_t rawVolts =
-      (payload[0] << 8) | payload[1];
-
-    uint16_t rawCurrent =
-      (payload[2] << 8) | payload[3];
-
-    telemetry.voltage = rawVolts / 10.0f;
-    telemetry.current = rawCurrent / 10.0f;
-    telemetry.batRemaining = payload[7];
-  }
-
-  else if (
-    type == CRSF_FRAMETYPE_DEVICE_INFO &&
-    totalLen > 8
-  ) {
-
-    uint8_t nameIdx = 0;
-
-    // Device Info payload:
-    // Destination, Source, Device name, ...
-
-    for (
-      uint8_t i = 2;
-      i < (totalLen - 4) &&
-      nameIdx < sizeof(telemetry.txName) - 1;
-      i++
-    ) {
-
-      if (payload[i] == 0x00) {
-        break;
-      }
-
-      telemetry.txName[nameIdx++] = payload[i];
+    if (i < 10) {
+      Serial.print(", ");
     }
-
-    telemetry.txName[nameIdx] = '\0';
   }
+
+  Serial.println();
 }
 
-// ============================================================
-// INCOMING CRSF BYTE RECEIVER
-// ============================================================
-
-void readCrsfSerial() {
-
-  while (Serial1.available() > 0) {
-
-    uint8_t b = Serial1.read();
-
-    if (rxPos == 0) {
-
-      if (
-        b == CRSF_ADDR_HANDSET ||
-        b == CRSF_ADDR_FLIGHT_CTRL ||
-        b == CRSF_ADDR_MODULE
-      ) {
-
-        rxBuf[rxPos++] = b;
-      }
-
-      continue;
-    }
-
-    if (rxPos == 1) {
-
-      if (b >= 2 && b <= 62) {
-        rxBuf[rxPos++] = b;
-      }
-      else {
-        rxPos = 0;
-      }
-
-      continue;
-    }
-
-    rxBuf[rxPos++] = b;
-
-    uint8_t expectedTotalLen = rxBuf[1] + 2;
-
-    if (rxPos >= expectedTotalLen) {
-
-      uint8_t calculatedCrc =
-        crsfCrc8(&rxBuf[2], rxBuf[1] - 1);
-
-      uint8_t receivedCrc =
-        rxBuf[expectedTotalLen - 1];
-
-      if (calculatedCrc == receivedCrc) {
-
-        handleCrsfFrame(
-          rxBuf,
-          expectedTotalLen
-        );
-      }
-
-      rxPos = 0;
-    }
-  }
-}
-
-// ============================================================
+// =====================================================
 // SETUP
-// ============================================================
+// =====================================================
 
 void setup() {
-
   Serial.begin(115200);
+  delay(1000);
 
-  // Initialize all 16 channels to neutral.
-  for (uint8_t i = 0; i < 16; i++) {
-    rcChannels[i] = CRSF_CH_MID;
+  Serial.println();
+  Serial.println("REMOTE CONTROLLER - TX");
+  Serial.println("CRSF: 420000 baud");
+
+  analogReadResolution(14);
+
+  for (int i = 0; i < 5; i++) {
+    pinMode(buttonPins[i], INPUT_PULLUP);
   }
 
-  // CH3: throttle minimum.
-  rcChannels[2] = CRSF_CH_MIN;
+  display.begin();
 
-  // Start in receive mode.
-  enterReceiveMode();
+  display.clearBuffer();
+  display.setFont(u8g2_font_6x10_tf);
+  display.drawStr(0, 20, "REMOTE CONTROLLER");
+  display.drawStr(0, 40, "Starting...");
+  display.sendBuffer();
 
-  delay(100);
+  pinMode(0, INPUT);
+  pinMode(1, INPUT);
 
-  lastTxMicros = micros();
-  lastPingMs = millis();
+  Serial1.begin(CRSF_BAUD, SERIAL_8N1);
 
-  Serial.println("AION Nano CRSF controller test");
-  Serial.println("Baud: 420000");
-  Serial.println("Rate: 333 Hz");
-  Serial.println("Half-duplex: enabled");
-  Serial.println("CH1-CH16: neutral");
-  Serial.println("CH3 throttle: minimum");
-  Serial.println("Device Ping: periodic until identified");
+  readControls();
+
+  sendDevicePing();
+
+  Serial.println("TX initialized.");
 }
 
-// ============================================================
-// MAIN LOOP
-// ============================================================
+// =====================================================
+// LOOP
+// =====================================================
 
 void loop() {
+  uint32_t nowUs = micros();
+  uint32_t nowMs = millis();
 
-  // 1. Read incoming telemetry.
-  readCrsfSerial();
+  readControls();
 
-  // 2. Send Device Ping every second until identified.
-  if (
-    strcmp(telemetry.txName, "Unknown") == 0 &&
-    millis() - lastPingMs >= PING_INTERVAL_MS
-  ) {
+  if (nowUs - lastChannelTime >= CHANNEL_INTERVAL_US) {
+    lastChannelTime = nowUs;
+    sendChannels();
+  }
 
+  if (nowMs - lastPingTime >= PING_INTERVAL_MS) {
+    lastPingTime = nowMs;
     sendDevicePing();
-
-    lastPingMs = millis();
   }
 
-  // 3. Send fixed RC channels at 333 Hz.
-  uint32_t now = micros();
-
-  if (
-    (uint32_t)(now - lastTxMicros) >=
-    CRSF_FRAME_PERIOD_US
-  ) {
-
-    sendCrsfChannels(rcChannels);
-
-    lastTxMicros = micros();
+  if (nowMs - lastDisplayTime >= 200) {
+    lastDisplayTime = nowMs;
+    updateDisplay();
   }
 
-  // 4. Print status once per second.
-  static uint32_t lastPrintMs = 0;
+  if (nowMs - lastDebugTime >= 1000) {
+    lastDebugTime = nowMs;
+    printDebug();
+  }
 
-  if (millis() - lastPrintMs >= 1000) {
-
-    lastPrintMs = millis();
-
-    Serial.print("TX: ");
-    Serial.print(telemetry.txName);
-
-    Serial.print(" | RX Pkts: ");
-    Serial.print(telemetry.rxPackets);
-
-    Serial.print(" | LQ: ");
-    Serial.print(telemetry.uplinkLQ);
-    Serial.print("%");
-
-    Serial.print(" | RSSI: -");
-    Serial.print(telemetry.uplinkRssi1);
-    Serial.print(" dBm");
-
-    Serial.print(" | VBat: ");
-    Serial.print(telemetry.voltage, 1);
-    Serial.println(" V");
+  while (Serial1.available()) {
+    Serial1.read();
   }
 }
