@@ -100,7 +100,7 @@ Refer to the corresponding directories in this repository to access the files.
 
 ## Assembly Instructions
 
-### 1. Wiring the Electronics
+### Wiring the Electronics
 
 Start by gathering all the components listed in the bill of materials.
 
@@ -136,7 +136,7 @@ Always verify the polarity and voltage of the connections before applying power.
 
 ![Receiver connections.](https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-19.jpg)
 
-### 2. 3D Printing
+### 3D Printing
 
 Download the 3D models from the repository and print all the enclosure components.
 
@@ -157,7 +157,7 @@ Follow the assembly arrangement shown in the project files and reference images.
     <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-25.jpg" width="400" height="250" style="margin: 10px;">
 </div>
 
-### 3. Final Assembly
+### Final Assembly
 
 After installing all the electronic components, secure the boards, wires, display, joysticks, and buttons inside the enclosure.
 
@@ -317,15 +317,18 @@ You are responsible for ensuring that your implementation is safe before operati
 
 This project was made possible with the support of **Arduino**, which sponsored this project and provided the Arduino® UNO™ Q used in its development.
 
+![Arduino's official website.](https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-58.png)
+
+![Arduino's official website.](https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-59.png)
+
 I've been using Arduino products in many of my projects over the years, and some of you might remember my 24-part series, Arduino for Beginners.
 
 I'm grateful to Arduino for supporting this project and helping me bring this custom remote controller to life.
 
-Learn more about Arduino and its products:
+Learn more about Arduino and its products [here](https://www.arduino.cc/).
 
-[https://www.arduino.cc/](https://www.arduino.cc/)
-
-Qualcomm branded products are products of Qualcomm Technologies, Inc. and/or its subsidiaries.
+> [!NOTE]
+> Qualcomm branded products are products of Qualcomm Technologies, Inc. and/or its subsidiaries.
 
 ## License
 
