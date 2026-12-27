@@ -336,8 +336,4 @@ This project is open-source. You are welcome to explore the files, build your ow
 
 Please refer to the license file in this repository for the applicable licensing terms.
 
-If you build your own version, feel free to share your results and improvements!
-
----
-
-**Enjoy building!**
+If you build your own version, feel free to share your results and improvements.
