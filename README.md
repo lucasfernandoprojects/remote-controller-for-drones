@@ -73,7 +73,7 @@ I've also built a simple receiver to test the remote controller. Here are the ma
     <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-9.jpg" width="400" height="250" style="margin: 10px;">
     <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-10.jpg" width="400" height="250" style="margin: 10px;">
     <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-11.jpg" width="400" height="250" style="margin: 10px;">
-    <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-12.jpg" width="400" height="250" style="margin: 10px;">
+    <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-12.png" width="400" height="250" style="margin: 10px;">
     <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-13.jpg" width="400" height="250" style="margin: 10px;">
     <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-14.jpg" width="400" height="250" style="margin: 10px;">
     <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-15.jpg" width="400" height="250" style="margin: 10px;">
@@ -108,9 +108,9 @@ Follow the wiring schematics provided in this repository to connect the joystick
 
 Solder the necessary connections and make sure everything is properly insulated and secured.
 
-![Schematics - remote controller.](https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-1.png)
+![Schematics - remote controller.](https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/schematics-tx.png)
 
-![Schematics - receiver.](https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-1.png)
+![Schematics - receiver.](https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/schematics-rx.png)
 
 **Important: Battery Configuration**
 
@@ -130,6 +130,14 @@ Connect the battery pack to the converter and adjust its output voltage to appro
 
 Always verify the polarity and voltage of the connections before applying power.
 
+![Remote controller connections - part 1.](https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-17.jpg)
+
+![Remote controller connections - part 2.](https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-18.jpg)
+
+![Receiver connections.](https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-19.jpg)
+
+![Schematics - remote controller.](https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/schematics.png)
+
 ### 2. 3D Printing
 
 Download the 3D models from the repository and print all the enclosure components.
@@ -141,6 +149,15 @@ Once the printing process is complete, prepare the enclosure and install the ele
 Some components may require screws or fast-curing glue to secure them in place.
 
 Follow the assembly arrangement shown in the project files and reference images.
+
+<div style="display: flex; flex-wrap: wrap;">
+    <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-20.png" width="400" height="250" style="margin: 10px;">
+    <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-21.png" width="400" height="250" style="margin: 10px;">
+    <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-22.png" width="400" height="250" style="margin: 10px;">
+    <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-23.png" width="400" height="250" style="margin: 10px;">
+    <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-24.jpg" width="400" height="250" style="margin: 10px;">
+    <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-25.jpg" width="400" height="250" style="margin: 10px;">
+</div>
 
 ### 3. Final Assembly
 
