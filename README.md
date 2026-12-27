@@ -319,7 +319,7 @@ This project was made possible with the support of **Arduino**, which sponsored 
 
 ![Arduino's official website.](https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-58.png)
 
-![Arduino's official website.](https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-59.png)
+![Arduino's page about the Arduino UNO Q.](https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-59.png)
 
 I've been using Arduino products in many of my projects over the years, and some of you might remember my 24-part series, Arduino for Beginners.
 
