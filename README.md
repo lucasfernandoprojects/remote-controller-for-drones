@@ -21,17 +21,15 @@ The entire project is open-source, including the electronics schematics, source 
     <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-4.jpg" width="400" height="250" style="margin: 10px;">
     <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-5.jpg" width="400" height="250" style="margin: 10px;">
     <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-6.jpg" width="400" height="250" style="margin: 10px;">
-    <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-7.jpg" width="400" height="250" style="margin: 10px;">
-    <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-8.jpg" width="400" height="250" style="margin: 10px;">
 </div>
 
 ## Features
 
-- **Long-range communication:** Uses ExpressLRS for reliable wireless communication with a compatible receiver.
+- **Long-range communication:** Uses [ExpressLRS](https://www.expresslrs.org/) for reliable wireless communication with a compatible receiver.
 - **Dual joysticks:** Two analog joysticks provide four independent control axes.
 - **Additional controls:** Two rotary potentiometers and five programmable push buttons.
 - **OLED display:** A 1.5-inch OLED display provides a visual interface for the controller.
-- **Arduino-powered:** Built around the Arduino UNO Q, providing processing capabilities for future extensions.
+- **Arduino-powered:** Built around the [Arduino UNO Q](https://www.arduino.cc/product-uno-q/), providing processing capabilities for future extensions.
 - **Rechargeable power system:** Powered by four 18650 lithium-ion batteries.
 - **Custom 3D-printed enclosure:** A compact enclosure designed specifically for this hardware.
 - **Open-source:** Schematics, firmware, and 3D models are available in this repository.
@@ -42,28 +40,53 @@ The following components are required to build the remote controller.
 
 | Component | Quantity |
 |---|---:|
-| Joysticks (5kΩ) | 2 |
-| Potentiometers (5kΩ) | 2 |
-| Push buttons | 5 |
-| Power switch | 1 |
-| LEDs (3mm) | 3 |
-| Resistors (2kΩ) | 4 |
-| Step-down converter (LM2596) | 1 |
-| OLED I2C display (1.5", 128x128) | 1 |
-| 4-cell battery holder (Li-Ion 18650) | 1 |
+| [Joysticks (5kΩ)](https://s.click.aliexpress.com/e/_c4MnPjIs) | 2 |
+| [Potentiometers](https://s.click.aliexpress.com/e/_c4ULlMgs) (5kΩ, 3 pin) | 2 |
+| [Push buttons](https://s.click.aliexpress.com/e/_c3ZbExVm) (6x6x5mm) | 5 |
+| [Power switch](https://s.click.aliexpress.com/e/_c3dPkjn2) (handle length 6mm) | 1 |
+| [LEDs](https://s.click.aliexpress.com/e/_c31j4F1q) (3mm) | 3 |
+| [Resistors](https://s.click.aliexpress.com/e/_c3QZ0sI8) (2kΩ) | 4 |
+| [Step-down converter](https://s.click.aliexpress.com/e/_c43mAjcM) (LM2596) | 1 |
+| [OLED I2C display](https://s.click.aliexpress.com/e/_c3BjfoKk) (1.5", 128x128) | 1 |
+| [4-cell battery holder](https://s.click.aliexpress.com/e/_c43nEtxS) (Li-Ion 18650) | 1 |
+| [Screw shield for Arduino UNO](https://s.click.aliexpress.com/e/_c4rMVE9E) | 1 |
+| [AION NANO TX](https://s.click.aliexpress.com/e/_c3cQp86M) | 1 |
+| [Arduino UNO Q](https://s.click.aliexpress.com/e/_c40RglWu) (4GB RAM) | 1 |
+| [Screws](https://s.click.aliexpress.com/e/_c3xzBeZ2) (M2.5 x 4mm) | 34 |
+| [Fast-curing glue](https://s.click.aliexpress.com/e/_c31QEqI4) | As required |
+| [Wires](https://s.click.aliexpress.com/e/_c2IXFXs8) (24AWG) | As required |
 | Batteries (Li-Ion 18650) | 4 |
-| Screw shield for Arduino UNO | 1 |
-| AION NANO TX | 1 |
-| Arduino UNO Q (4GB RAM) | 1 |
-| Screws (M2.5 x 4mm) | 34 |
-| Wires (24AWG) | As required |
 | 3D-printed parts | As required |
-| Fast-curing glue | As required |
+
+I've also built a simple receiver to test the remote controller. Here are the materials you'll need:
+
+| Component | Quantity |
+|---|---:|
+| [Arduino UNO Q](https://s.click.aliexpress.com/e/_c40RglWu) (4GB RAM) | 1 |
+| [AION NANO RX](https://s.click.aliexpress.com/e/_c3cQp86M) | 1 |
+| [Resistors](https://s.click.aliexpress.com/e/_c3QZ0sI8) (2kΩ) | 1 |
+| [Wires](https://s.click.aliexpress.com/e/_c2IXFXs8) (24AWG) | As required |
+
+<div style="display: flex; flex-wrap: wrap;">
+    <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-7.jpg" width="400" height="250" style="margin: 10px;">
+    <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-8.jpg" width="400" height="250" style="margin: 10px;">
+    <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-9.jpg" width="400" height="250" style="margin: 10px;">
+    <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-10.jpg" width="400" height="250" style="margin: 10px;">
+    <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-11.jpg" width="400" height="250" style="margin: 10px;">
+    <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-12.jpg" width="400" height="250" style="margin: 10px;">
+    <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-13.jpg" width="400" height="250" style="margin: 10px;">
+    <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-14.jpg" width="400" height="250" style="margin: 10px;">
+    <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-15.jpg" width="400" height="250" style="margin: 10px;">
+    <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-16.jpg" width="400" height="250" style="margin: 10px;">
+</div>
 
 **Notes:**
 - The Arduino UNO Q 2GB RAM version should also work for this project.
 - The batteries must be connected in series.
 - Make sure to use compatible components and check their electrical specifications before assembly.
+
+> [!IMPORTANT]
+> Some links may be affiliate links. If you purchase a product or service with the links that I provide, I may receive a small commission. There is no additional charge to you, and I appreciate your support of my work.
 
 ## Project Structure
 
@@ -84,6 +107,10 @@ Start by gathering all the components listed in the bill of materials.
 Follow the wiring schematics provided in this repository to connect the joysticks, potentiometers, push buttons, LEDs, OLED display, battery system, and radio transmitter.
 
 Solder the necessary connections and make sure everything is properly insulated and secured.
+
+![Schematics - remote controller.](https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-1.png)
+
+![Schematics - receiver.](https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-1.png)
 
 **Important: Battery Configuration**
 
