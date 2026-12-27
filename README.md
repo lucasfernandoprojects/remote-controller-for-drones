@@ -169,6 +169,41 @@ Before closing the enclosure, double-check all connections and verify that the b
 
 Your remote controller should now be ready for testing.
 
+<div style="display: flex; flex-wrap: wrap;">
+    <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-26.png" width="400" height="250" style="margin: 10px;">
+    <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-27.png" width="400" height="250" style="margin: 10px;">
+    <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-28.png" width="400" height="250" style="margin: 10px;">
+    <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-29.png" width="400" height="250" style="margin: 10px;">
+    <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-30.jpg" width="400" height="250" style="margin: 10px;">
+    <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-31.jpg" width="400" height="250" style="margin: 10px;">
+    <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-32.png" width="400" height="250" style="margin: 10px;">
+    <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-33.png" width="400" height="250" style="margin: 10px;">
+    <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-34.png" width="400" height="250" style="margin: 10px;">
+    <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-35.png" width="400" height="250" style="margin: 10px;">
+    <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-36.jpg" width="400" height="250" style="margin: 10px;">
+    <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-37.jpg" width="400" height="250" style="margin: 10px;">
+    <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-38.png" width="400" height="250" style="margin: 10px;">
+    <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-39.png" width="400" height="250" style="margin: 10px;">
+    <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-40.png" width="400" height="250" style="margin: 10px;">
+    <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-41.png" width="400" height="250" style="margin: 10px;">
+    <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-42.jpg" width="400" height="250" style="margin: 10px;">
+    <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-43.jpg" width="400" height="250" style="margin: 10px;">
+    <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-44.png" width="400" height="250" style="margin: 10px;">
+    <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-45.png" width="400" height="250" style="margin: 10px;">
+    <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-46.png" width="400" height="250" style="margin: 10px;">
+    <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-47.png" width="400" height="250" style="margin: 10px;">
+    <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-48.jpg" width="400" height="250" style="margin: 10px;">
+    <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-49.jpg" width="400" height="250" style="margin: 10px;">
+    <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-50.png" width="400" height="250" style="margin: 10px;">
+    <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-51.png" width="400" height="250" style="margin: 10px;">
+    <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-52.png" width="400" height="250" style="margin: 10px;">
+    <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-53.png" width="400" height="250" style="margin: 10px;">
+    <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-54.jpg" width="400" height="250" style="margin: 10px;">
+    <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-55.jpg" width="400" height="250" style="margin: 10px;">
+    <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-56.jpg" width="400" height="250" style="margin: 10px;">
+    <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-57.jpg" width="400" height="250" style="margin: 10px;">
+</div>
+
 ## Testing the Controller
 
 The repository includes individual test sketches to verify that each component is working correctly.
