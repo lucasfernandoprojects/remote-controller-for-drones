@@ -136,8 +136,6 @@ Always verify the polarity and voltage of the connections before applying power.
 
 ![Receiver connections.](https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-19.jpg)
 
-![Schematics - remote controller.](https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/schematics.png)
-
 ### 2. 3D Printing
 
 Download the 3D models from the repository and print all the enclosure components.
@@ -214,10 +212,10 @@ These programs are located in the `Code` directory.
 
 Before uploading the test sketches, make sure you have:
 
-- [Arduino IDE](https://www.arduino.cc/en/software) installed.
-- Arduino UNO Q board support package installed.
-- All required libraries installed.
-- A USB connection to your Arduino UNO Q.
+- [x] [Arduino IDE](https://www.arduino.cc/en/software) installed.
+- [x] Arduino UNO Q board support package installed.
+- [x] All required libraries installed.
+- [x] A USB connection to your Arduino UNO Q.
 
 Select the correct board and port in the Arduino IDE before uploading each sketch.
 
