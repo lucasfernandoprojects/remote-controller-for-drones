@@ -64,7 +64,6 @@ I've also built a simple receiver to test the remote controller. Here are the ma
 |---|---:|
 | [Arduino UNO Q](https://s.click.aliexpress.com/e/_c40RglWu) (4GB RAM) | 1 |
 | [AION NANO RX](https://s.click.aliexpress.com/e/_c3cQp86M) | 1 |
-| [Resistors](https://s.click.aliexpress.com/e/_c3QZ0sI8) (2kΩ) | 1 |
 | [Wires](https://s.click.aliexpress.com/e/_c2IXFXs8) (24AWG) | As required |
 
 <div style="display: flex; flex-wrap: wrap;">
