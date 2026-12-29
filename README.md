@@ -280,10 +280,9 @@ Access the Wi-Fi network of the transmitter and receiver and configure the same 
 
 The binding phrase must match exactly so that the two modules can identify each other and establish a connection.
 
-<div style="display: flex; flex-wrap: wrap;">
-    <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-60.png" width="400" height="250" style="margin: 10px;">
-    <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-61.png" width="400" height="250" style="margin: 10px;">
-</div>
+![Binding page - TX.](https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-60.png)
+
+![Binding page - RX.](https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-61.png)
 
 The receiver typically enters Wi-Fi mode automatically if no connection has been established within approximately 60 seconds after powering up.
 
