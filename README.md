@@ -87,6 +87,23 @@ I've also built a simple receiver to test the remote controller. Here are the ma
 > [!IMPORTANT]
 > Some links may be affiliate links. If you purchase a product or service with the links that I provide, I may receive a small commission. There is no additional charge to you, and I appreciate your support of my work.
 
+## Sponsorship and Acknowledgments
+
+This project was made possible with the support of **Arduino**, which sponsored this project and provided the Arduino® UNO™ Q used in its development.
+
+![Arduino's official website.](https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-58.png)
+
+![Arduino's page about the Arduino UNO Q.](https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-59.png)
+
+I've been using Arduino products in many of my projects over the years, and some of you might remember my 24-part series, Arduino for Beginners.
+
+I'm grateful to Arduino for supporting this project and helping me bring this custom remote controller to life.
+
+Learn more about Arduino and its products [here](https://www.arduino.cc/).
+
+> [!NOTE]
+> Qualcomm branded products are products of Qualcomm Technologies, Inc. and/or its subsidiaries.
+
 ## Project Structure
 
 The repository contains the resources required to build and test the remote controller.
@@ -339,23 +356,6 @@ Before using this controller with an actual drone:
 You are responsible for ensuring that your implementation is safe before operating any aircraft or other equipment.
 
 ![A hand holding the remote controller.](https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-64.jpg)
-
-## Sponsorship and Acknowledgments
-
-This project was made possible with the support of **Arduino**, which sponsored this project and provided the Arduino® UNO™ Q used in its development.
-
-![Arduino's official website.](https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-58.png)
-
-![Arduino's page about the Arduino UNO Q.](https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-59.png)
-
-I've been using Arduino products in many of my projects over the years, and some of you might remember my 24-part series, Arduino for Beginners.
-
-I'm grateful to Arduino for supporting this project and helping me bring this custom remote controller to life.
-
-Learn more about Arduino and its products [here](https://www.arduino.cc/).
-
-> [!NOTE]
-> Qualcomm branded products are products of Qualcomm Technologies, Inc. and/or its subsidiaries.
 
 ## License
 
