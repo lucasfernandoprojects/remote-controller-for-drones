@@ -109,8 +109,6 @@ Solder the necessary connections and make sure everything is properly insulated 
 
 ![Schematics - remote controller.](https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/schematics-tx.png)
 
-![Schematics - receiver.](https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/schematics-rx.png)
-
 **Important: Battery Configuration**
 
 The controller uses four 18650 lithium-ion cells connected in series.
@@ -246,9 +244,16 @@ For this test, you'll need a second Arduino UNO Q connected to an AION NANO rece
 
 Follow the receiver wiring schematic included in this repository.
 
+![Schematics - receiver.](https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/schematics-rx.png)
+
 **Transmitter Configuration**
 
-Before uploading the transmitter and receiver test sketches, configure the AION NANO transmitter according to the settings provided in the project documentation.
+Before uploading the transmitter and receiver test sketches, configure the AION NANO transmitter according to the settings below.
+
+- Package rate - 100 Full
+- Telem ratio - 1:8
+- Switch mode - 12Ch Mi
+- TX power - Max power (10mW)
 
 **Wi-Fi Configuration and Binding**
 
@@ -258,6 +263,11 @@ Access the Wi-Fi network of the transmitter and receiver and configure the same 
 
 The binding phrase must match exactly so that the two modules can identify each other and establish a connection.
 
+<div style="display: flex; flex-wrap: wrap;">
+    <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-60.png" width="400" height="250" style="margin: 10px;">
+    <img src="https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-61.png" width="400" height="250" style="margin: 10px;">
+</div>
+
 The receiver typically enters Wi-Fi mode automatically if no connection has been established within approximately 60 seconds after powering up.
 
 You can identify this mode by observing the built-in LED, which blinks rapidly.
@@ -265,6 +275,10 @@ You can identify this mode by observing the built-in LED, which blinks rapidly.
 Once both modules are configured, upload the appropriate test sketches and complete the binding process.
 
 After binding, verify that the receiver responds correctly to the controller's inputs.
+
+> [!IMPORTANT]
+> To access the Binding Page, access the page stored inside the TX and RX (modules).
+> Go to Wi-Fi mode, connect to either ExpressLRS TX or ExpressLRS RX networks, type the password expresslrs, and visit the page http://10.0.0.1
 
 ## Power System Considerations
 
@@ -295,6 +309,18 @@ The next stage of the project will focus on the drone itself, including its elec
 
 More details and demonstrations will be shared in future updates.
 
+![Drone and remote controller side by side.](https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-65.jpg)
+
+![Close view of the drone and remote controller side by side.](https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-66.jpg)
+
+![Close view of the Arduino UNO Q on top of the drone.](https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-67.jpg)
+
+![Drone by itself.](https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-68.jpg)
+
+![Front view of the remote controller on top of a tree.](https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-62.jpg)
+
+![Back view of the remote controller on top of a tree.](https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-63.jpg)
+
 ## Safety Disclaimer
 
 This project is provided for educational and experimental purposes.
@@ -311,6 +337,8 @@ Before using this controller with an actual drone:
 - Follow local drone regulations and applicable safety guidelines.
 
 You are responsible for ensuring that your implementation is safe before operating any aircraft or other equipment.
+
+![A hand holding the remote controller.](https://github.com/lucasfernandoprojects/remote-controller-for-drones/blob/main/photos/photo-64.jpg)
 
 ## Sponsorship and Acknowledgments
 
